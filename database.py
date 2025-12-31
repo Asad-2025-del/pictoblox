@@ -2,11 +2,16 @@
 Database Configuration and Setup
 SQLAlchemy database engine and session management
 """
-
+from dotenv import load_dotenv  # Import the load_dotenv function
 from sqlalchemy import create_engine
-from sqlalchemy.orm import declarative_base
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.orm import sessionmaker, declarative_base
 import os
+
+# Load environment variables from the .env file
+load_dotenv()
+
+# Get the DATABASE_URL from the environment
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./blockly_platform.db") 
 
 # Database URL - change this based on your database
 # For PostgreSQL: postgresql://user:password@localhost/dbname
@@ -24,10 +29,10 @@ import os
 # )
 
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql://postgres.autrofcnscovpjtkyibr:wb002119232n@aws-1-ap-southeast-1.pooler.supabase.com:6543/postgres" # "postgresql://bidec-solutions@localhost:5432/bidec-solutions"    
-)
+# DATABASE_URL = os.getenv(
+#     "DATABASE_URL",
+#     "postgresql://postgres.autrofcnscovpjtkyibr:wb002119232n@aws-1-ap-southeast-1.pooler.supabase.com:6543/postgres" # "postgresql://bidec-solutions@localhost:5432/bidec-solutions"
+# )
 
 # DATABASE_URL="postgresql://pictoblox:wb002119232n@aws-1-ap-southeast-2.supabase.com:6543/postgres"
 
